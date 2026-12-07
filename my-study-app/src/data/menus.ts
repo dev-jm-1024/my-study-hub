@@ -17,6 +17,7 @@ export const MENUS: MenuItem[] = [
   { key: 'webserver', name: 'Web Server',        group: '인프라' },
   { key: 'docker',    name: 'Docker',            group: '인프라' },
   { key: 'querydsl',  name: 'QueryDSL',          group: '데이터베이스' },
+  { key: 'claude-academy', name: 'Claude Academy', group: 'AI' },
   { key: 'JUnit',     name: 'JUnit',             group: '테스팅' },
   { key: 'exception', name: '예외처리 핸드북',  group: '테스팅' },
 ];

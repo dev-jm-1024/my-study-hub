@@ -137,6 +137,16 @@ export const MENU_DATA: Record<string, PdfItem[]> = {
     { title: '3. BooleanExpression 사용법', description: '동적 쿼리를 위한 BooleanExpression 조합 패턴', pdfUrl: 'https://raw.githubusercontent.com/dev-jm-1024/study-doc-hub/main/querydsl-doc/ch03_BooleanExpression.pdf', addedAt: '2026-05-15' },
   ],
   // JUnit 키는 data.js에서 대문자 사용 (JUnit) — 라우팅 파라미터와 일치해야 함
+  'claude-academy': [
+    { section: 'Claude 101', title: '1. Claude Code란?', description: 'AI Agent의 정의와 Claude Code가 하는 4가지 일', pdfUrl: 'https://raw.githubusercontent.com/dev-jm-1024/study-doc-hub/main/claude-academy/claude_101_01.pdf', addedAt: '2026-12-07' },
+    { section: 'Claude 101', title: '2. Claude Code의 동작 방식', description: 'Agentic Loop, 컨텍스트와 도구', pdfUrl: 'https://raw.githubusercontent.com/dev-jm-1024/study-doc-hub/main/claude-academy/claude_101_02.pdf', addedAt: '2026-12-07' },
+    { section: 'Claude 101', title: '3. 탐색, 계획, 코드 작성, 커밋 워크플로우', description: 'Plan Mode, 성공 기준, 테스트 스위트', pdfUrl: 'https://raw.githubusercontent.com/dev-jm-1024/study-doc-hub/main/claude-academy/claude_101_03.pdf', addedAt: '2026-12-07' },
+    { section: 'Claude 101', title: '4. 컨텍스트 관리', description: '컨텍스트 창, /compact · /clear · /context', pdfUrl: 'https://raw.githubusercontent.com/dev-jm-1024/study-doc-hub/main/claude-academy/claude_101_04.pdf', addedAt: '2026-12-07' },
+    { section: 'Claude 101', title: '5. 코드 리뷰', description: '/diff로 변경 검토, /rewind, 깨끗한 컨텍스트로 두 번째 의견', pdfUrl: 'https://raw.githubusercontent.com/dev-jm-1024/study-doc-hub/main/claude-academy/claude_101_05.pdf', addedAt: '2026-12-07' },
+    { section: 'Claude 101', title: '6. CLAUDE.md 파일', description: '프로젝트 온보딩 문서, 프로젝트/사용자 수준, @ 참조', pdfUrl: 'https://raw.githubusercontent.com/dev-jm-1024/study-doc-hub/main/claude-academy/claude_101_06.pdf', addedAt: '2026-12-07' },
+    { section: 'Claude 101', title: '7. 서브 에이전트', description: '자체 컨텍스트 창, .claude/agents 정의와 커스터마이징', pdfUrl: 'https://raw.githubusercontent.com/dev-jm-1024/study-doc-hub/main/claude-academy/claude_101_07.pdf', addedAt: '2026-12-07' },
+    { section: 'Claude 101', title: '8. 스킬', description: 'SKILL.md, 설명 기반 자동 선택, 개인/프로젝트 스킬', pdfUrl: 'https://raw.githubusercontent.com/dev-jm-1024/study-doc-hub/main/claude-academy/claude_101_08.pdf', addedAt: '2026-12-07' },
+  ],
   JUnit: [
     { title: '1. 단위테스트란?', description: 'JUnit 단위 테스트 기초 개념', pdfUrl: 'https://github.com/dev-jm-1024/study-doc-hub/raw/main/junit-doc/ch1_%EB%8B%A8%EC%9C%84%ED%85%8C%EC%8A%A4%ED%8A%B8.pdf', addedAt: '2025-11-13' },
   ],
