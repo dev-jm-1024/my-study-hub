@@ -1,4 +1,4 @@
-import { useId, useRef } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { useDrawer } from '../hooks/useDrawer';
 
@@ -42,6 +42,9 @@ export function toEmbeddable(url: string): string {
   }
 }
 
+/** 로딩이 이만큼 넘으면 새 탭 안내를 덧붙인다 */
+const PREVIEW_SLOW_MS = 8000;
+
 export function PdfPreview({ title, url, onClose, onDownload, num, where, desc }: PdfPreviewProps) {
   const titleId = useId();
   const descId = useId();
@@ -51,6 +54,17 @@ export function PdfPreview({ title, url, onClose, onDownload, num, where, desc }
   useDrawer({ open: true, onClose, panelRef, initialFocusRef: closeRef });
 
   const embedUrl = toEmbeddable(url);
+
+  // iframe이 load를 알리기 전까지 로딩 표시. 처음 여는 문서는 jsDelivr가 GitHub에서 받아 오느라 몇 초 걸린다.
+  // 오래 걸리면(PREVIEW_SLOW_MS) 새 탭으로 여는 길을 안내한다. 문서가 바뀌면 처음부터 다시 센다
+  const [loaded, setLoaded] = useState(false);
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    setLoaded(false);
+    setSlow(false);
+    const t = window.setTimeout(() => setSlow(true), PREVIEW_SLOW_MS);
+    return () => window.clearTimeout(t);
+  }, [embedUrl]);
 
   return (
     <div
@@ -79,8 +93,25 @@ export function PdfPreview({ title, url, onClose, onDownload, num, where, desc }
             <X size={16} strokeWidth={2.6} />
           </button>
         </div>
-        <div className="pdfp-body">
-          <iframe className="pdfp-frame" src={embedUrl} title={`${title} 미리보기`} />
+        <div className="pdfp-body" aria-busy={!loaded}>
+          <iframe
+            className="pdfp-frame"
+            src={embedUrl}
+            title={`${title} 미리보기`}
+            onLoad={() => setLoaded(true)}
+          />
+          {!loaded && (
+            <div className="pdfp-loading" role="status">
+              <span className="pdfp-doc" aria-hidden="true">
+                <span className="pdfp-sheet" />
+                <span className="pdfp-sheet pdfp-sheet--flip" />
+              </span>
+              <p className="pdfp-loading-text">PDF를 불러오는 중이에요</p>
+              {slow && (
+                <p className="pdfp-loading-hint">시간이 오래 걸리면 ‘새 탭에서 열기’로 열어 주세요.</p>
+              )}
+            </div>
+          )}
         </div>
         <div className="pdfp-foot">
           <div className="pdfp-note">
