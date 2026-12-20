@@ -1,9 +1,10 @@
 import type { PdfItem } from '../types';
 
 export const MENU_DATA: Record<string, PdfItem[]> = {
-  exception: [
-    { title: 'Spring Boot 예외상황', description: '프로젝트 예외 기록 및 해결법', pdfUrl: '' },
-  ],
+  // 예외처리 핸드북 — 준비 중이라 숨김 (menus.ts와 함께 되살린다)
+  // exception: [
+  //   { title: 'Spring Boot 예외상황', description: '프로젝트 예외 기록 및 해결법', pdfUrl: '' },
+  // ],
   api: [
     { title: 'API', description: 'API란?', pdfUrl: 'https://raw.githubusercontent.com/dev-jm-1024/study-doc-hub/main/api-doc/API.pdf', addedAt: '2025-11-13' },
     { title: 'REST API', description: 'RESTful 아키텍처 원칙 - 쉬는 API?', pdfUrl: 'https://raw.githubusercontent.com/dev-jm-1024/study-doc-hub/main/api-doc/REST%20API.pdf', addedAt: '2025-11-13' },

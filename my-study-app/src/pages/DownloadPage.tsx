@@ -165,7 +165,7 @@ export function DownloadPage() {
     setSettledKey(null);
   }, [category]);
 
-  // 존재하지 않는 카테고리는 404 처리 (exception처럼 문서가 0건인 정식 카테고리는 menuInfo가 있으므로 통과)
+  // 존재하지 않는 카테고리는 404 처리 (문서가 0건인 정식 카테고리도 menuInfo가 있으므로 통과)
   if (!menuInfo) {
     return <NotFoundPage />;
   }
