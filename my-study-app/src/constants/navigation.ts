@@ -99,6 +99,6 @@ export const NAV_GITHUB = {
 export const NAV_VIBE_RULE = {
   largeHeading: 'Vibe Coding 둘러보기',
   projectHeading: '프로젝트',
-  /** techStack에 이 중 하나라도 있으면 'macOS 앱', 아니면 '웹' */
+  /** techStack에 이 중 하나라도 있으면 'macOS 앱', 아니면 '웹' ('터미널'처럼 기술로 못 가르는 종류는 vibe.projects.json의 kind로 직접 정한다) */
   macTech: ['Swift', 'SwiftUI', 'AppKit'],
 } as const;
