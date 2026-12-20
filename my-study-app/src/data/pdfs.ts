@@ -99,6 +99,7 @@ export const MENU_DATA: Record<string, PdfItem[]> = {
     { title: '트랜스지방 아니고 트랜잭션', description: '트랜잭션 개념과 활용', pdfUrl: 'https://raw.githubusercontent.com/dev-jm-1024/study-doc-hub/main/mysql-doc/transaction.pdf', addedAt: '2025-12-01' },
     { title: '우리 인덱스 타러갈까?', description: '인덱스란 무엇인가', pdfUrl: 'https://raw.githubusercontent.com/dev-jm-1024/study-doc-hub/main/mysql-doc/index.pdf', addedAt: '2025-12-01' },
     { title: '7. MySQL 데이터 암호화', description: 'TDE, 키 관리, keyring_file, 테이블·Undo/Redo 로그 암호화', pdfUrl: 'https://raw.githubusercontent.com/dev-jm-1024/study-doc-hub/main/mysql-doc/encryption.pdf', addedAt: '2026-11-01' },
+    { title: '8. 스레드 기반 모델과 프로세스 기반 모델', description: 'MySQL은 스레드, PostgreSQL은 프로세스 — 메모리·동시성·장애 격리 비교', pdfUrl: 'https://raw.githubusercontent.com/dev-jm-1024/study-doc-hub/main/mysql-doc/thread_vs_process_model.pdf', addedAt: '2026-12-08' },
   ],
   mongodb: [
     { title: 'MongoDB 필기 - 2.시작하기', description: 'MongoDB 기초 개념과 설치 가이드', pdfUrl: 'https://raw.githubusercontent.com/dev-jm-1024/study-doc-hub/main/mongodb-doc/mongodb-2.pdf', addedAt: '2025-11-13' },
