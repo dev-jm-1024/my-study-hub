@@ -20,7 +20,7 @@ export const BADGES: Record<string, Badge[]> = {
       issuedAt: '2026-12-01',
       image: '/badges/claude-code-101.webp',
       width: 1200,
-      height: 768,
+      height: 816,
       verifyUrl: 'https://academy.claude.com/verify/8940f492a15d4712eb8268985d11136d',
     },
   ],
