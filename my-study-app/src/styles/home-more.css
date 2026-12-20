@@ -4,16 +4,22 @@
    좌우 폭·여백은 부모 .home-main(--container · --gutter)이 이미 준다.
 ══════════════════════════════════════════════════ */
 
-/* ── 타일 그리드 ── */
+/* ── 타일 그리드 — 책 · GitHub · Vibe 세 칸. 넓은 화면 3열, 태블릿 2열(남는 마지막 타일은 한 줄을 다 쓴다), 휴대폰 1열.
+   경계는 responsive.css와 같은 734/1068px ── */
 .more-grid {
-  /* 폭 값: 목업(Main.dc.html) 고정값 — 토큰 단계에 없는 예외 (.feat-grid의 --feat-min과 같은 방식) */
-  --more-min: 440px;          /* 타일 한 칸 최소 폭 — 이보다 좁아지면 한 열로 */
   --more-cover-w: 32px;       /* 책 표지 썸네일 (목업 32×44) */
   --more-cover-h: 44px;
 
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--more-min)), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap);
+}
+@media (max-width: 1068px) {
+  .more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .more-tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 734px) {
+  .more-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 .more-tile {

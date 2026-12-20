@@ -8,6 +8,7 @@ import { NotFoundPage } from './NotFoundPage';
 import { MENUS, MENU_DATA } from '../data/menuData';
 import { DESC } from '../data/topics';
 import { NOTICES } from '../data/notices';
+import { BADGES } from '../data/badges';
 import { resolveCategoryKey, matchesKey } from '../utils/category';
 import { triggerDownload } from '../utils/download';
 import type { DocEntry } from '../utils/paginateSections';
@@ -98,6 +99,7 @@ export function DownloadPage() {
   const name = menuInfo?.name ?? category;
   const intro = DESC[key];
   const notice = NOTICES[resolvedKey];
+  const badges = BADGES[resolvedKey] ?? [];
 
   // 미리보기 시트는 연 과목의 문서다 — 뒤로 가기 등으로 과목이 바뀌면 시트를 닫는다.
   // 렌더 중에 맞춰야 한 프레임이라도 이전 과목의 시트가 새 과목 위에 남지 않는다 (잠금은 시트가 사라지며 useDrawer가 푼다)
@@ -163,7 +165,7 @@ export function DownloadPage() {
     setSettledKey(null);
   }, [category]);
 
-  // 존재하지 않는 카테고리는 404 처리 (exception처럼 문서가 0건인 정식 카테고리는 menuInfo가 있으므로 통과)
+  // 존재하지 않는 카테고리는 404 처리 (문서가 0건인 정식 카테고리도 menuInfo가 있으므로 통과)
   if (!menuInfo) {
     return <NotFoundPage />;
   }
@@ -246,6 +248,35 @@ export function DownloadPage() {
             </div>
           </aside>
         )}
+
+        {/* 수료 배지 — 문서가 아니라 이미지로 바로 보여 준다 */}
+        {badges.map(b => {
+          const [y, m, d] = b.issuedAt.split('-').map(Number);
+          return (
+            <figure key={b.title} className="doc-badge home-anim">
+              <img
+                className="doc-badge-img"
+                src={b.image}
+                width={b.width}
+                height={b.height}
+                alt={`${b.issuer} ${b.title} 수료 배지`}
+                decoding="async"
+              />
+              <figcaption className="doc-badge-body">
+                <p className="doc-badge-label">수료 배지</p>
+                <p className="doc-badge-title">{b.title}</p>
+                <p className="doc-badge-meta">
+                  {b.issuer} · <time dateTime={b.issuedAt}>{y}년 {m}월 {d}일</time> 발급
+                </p>
+                <a className="doc-notice-link" href={b.verifyUrl} target="_blank" rel="noopener noreferrer">
+                  배지 검증
+                  <ArrowUpRight size={10} strokeWidth={2.4} aria-hidden="true" />
+                  <NewTabHint />
+                </a>
+              </figcaption>
+            </figure>
+          );
+        })}
 
         {/* 목록 영역 — 페이지를 넘기면 이 위쪽(세그먼트 자리)으로 스크롤한다 (usePagination의 listRef) */}
         <div className="doc-list-area" ref={list.listRef}>

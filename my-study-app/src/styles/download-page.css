@@ -364,6 +364,52 @@ body:has(.download-layout) .site-footer-inner { max-width: calc(var(--content-ma
   .doc-notice-link:hover { text-decoration: underline; }
 }
 
+/* ── 수료 배지 (data/badges.ts) — 공지와 같은 면·모서리, 이미지는 안쪽 모서리를 한 단계 작게 ── */
+.doc-badge {
+  --badge-img-w: 240px;   /* 배지 이미지 폭 — 글이 옆에 설 자리를 남긴다 */
+
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  margin: var(--sp-6) 0 0;
+  padding: var(--sp-4);
+  border-radius: var(--r-group);
+  background: var(--surface);
+}
+.doc-badge-img {
+  flex: none;
+  width: var(--badge-img-w);
+  height: auto;
+  border-radius: var(--r-s);
+}
+.doc-badge-body { min-width: 0; }
+.doc-badge-label {
+  font-size: var(--fs-foot);
+  line-height: var(--lh-foot);
+  font-weight: 600;
+  color: var(--label-2);
+}
+.doc-badge-title {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-t3);
+  line-height: var(--lh-t3);
+  letter-spacing: var(--ls-t3);
+  font-weight: 700;
+  color: var(--label);
+}
+.doc-badge-meta {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-callout);
+  line-height: var(--lh-callout);
+  color: var(--label-2);
+}
+.doc-badge .doc-notice-link { margin-top: var(--sp-2); }
+/* 휴대폰 폭 — 이미지를 위에 꽉 차게, 글은 아래로 */
+@media (max-width: 734px) {
+  .doc-badge { flex-direction: column; align-items: stretch; gap: var(--sp-4); }
+  .doc-badge-img { width: 100%; }
+}
+
 /* ── 목록 영역 — 페이지를 넘기면 이 위쪽(세그먼트 자리)으로 스크롤한다. 상단 바에 가리지 않게 scroll-margin-top ── */
 .doc-list-area {
   margin-top: var(--sp-7);

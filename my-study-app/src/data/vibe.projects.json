@@ -2,6 +2,23 @@
   "$schema": "./vibe.schema.json",
   "projects": [
     {
+      "name": "모란 맛집 (go-again)",
+      "description": "N번째 가도 괜찮은 식당·카페를 모아 둔 개인 기록 사이트. 혼자·친구랑으로 나눠 보고, 서울 시각 기준 영업 상태와 라스트오더, 가까운 역 출구와 네이버 지도 길찾기, 질문 몇 개로 지금 갈 곳을 골라 주는 추천까지 담았습니다.",
+      "techStack": ["React", "TypeScript", "Vite", "React Router", "Playwright"],
+      "ai": ["Claude Code"],
+      "github": "https://github.com/dev-jm-1024/go-again",
+      "link": "https://dev-jm-1024.github.io/go-again/"
+    },
+    {
+      "name": "jm-xmas",
+      "description": "터미널에서 보는 크리스마스 풍경. npx jm-xmas 한 줄로 눈 내리는 거리와 벽난로 옆 저녁 식사 장면을 띄우고, iPad용 ASCII 벽난로 페이지도 있습니다. 의존성 0개.",
+      "kind": "terminal",
+      "techStack": ["JavaScript", "Node.js", "HTML5 Canvas", "Web Audio API"],
+      "ai": ["Claude Code"],
+      "github": "https://github.com/dev-jm-1024/jm-xmas",
+      "npm": "https://www.npmjs.com/package/jm-xmas"
+    },
+    {
       "name": "인스타그램 계정 분석",
       "description": "인스타그램 데이터 내보내기 파일을 업로드하면 활동·관계·메시지·로그인 기록을 분석해 시각화합니다. 모든 처리가 브라우저 안에서만 이뤄져 외부로 데이터가 나가지 않습니다.",
       "techStack": ["Spring Boot", "Java", "React", "TypeScript", "Tailwind CSS", "Recharts"],

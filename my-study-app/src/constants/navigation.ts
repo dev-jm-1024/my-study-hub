@@ -59,7 +59,7 @@ export const NAV_ARCHIVE_RULE = {
   /** 작은 목록 열과 그 열에 넣을 그룹(data/menus.ts의 group). 열 안에서는 문서 수 순 */
   columns: [
     { heading: '데이터 · 인프라', groups: ['데이터베이스', '인프라'] },
-    { heading: '설계 · 기타', groups: ['프로그래밍', '프레임워크', '아키텍처', '테스팅'] },
+    { heading: '설계 · AI · 기타', groups: ['프로그래밍', '프레임워크', '아키텍처', 'AI', '테스팅'] },
   ],
 } as const;
 
@@ -99,6 +99,6 @@ export const NAV_GITHUB = {
 export const NAV_VIBE_RULE = {
   largeHeading: 'Vibe Coding 둘러보기',
   projectHeading: '프로젝트',
-  /** techStack에 이 중 하나라도 있으면 'macOS 앱', 아니면 '웹' */
+  /** techStack에 이 중 하나라도 있으면 'macOS 앱', 아니면 '웹' ('터미널'처럼 기술로 못 가르는 종류는 vibe.projects.json의 kind로 직접 정한다) */
   macTech: ['Swift', 'SwiftUI', 'AppKit'],
 } as const;

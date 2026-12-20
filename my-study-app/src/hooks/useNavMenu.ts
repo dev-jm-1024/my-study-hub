@@ -7,8 +7,10 @@ import { addOverlay } from '../utils/overlay';
 
 /* 상단 바 드롭다운의 열고 닫기 (계획서 §4.1). 마크업은 모른다 —
    돌려주는 props를 Navbar가 header · 메뉴 버튼 · 패널 · 덮개 · 닫는 요소(로고·Velog·Blog·검색·테마)에 펼친다.
-   - 마우스: 머물면 열고, 열린 동안 옆 메뉴로 즉시 전환, 헤더(바+패널)를 벗어나면 잠시 뒤 닫는다
-   - 터치·키보드: 메뉴 버튼 클릭으로 토글 (hover 처리는 pointerType === 'mouse'일 때만)
+   - 메뉴 이름은 페이지 링크다 — 누르면(마우스·터치·Enter) 그 페이지로 간다. 드롭다운은 아래 방법으로만 열린다
+   - 마우스: 머물면 열고, 열린 동안 옆 메뉴로 즉시 전환, 헤더(바+패널)를 벗어나면 잠시 뒤 닫는다 (pointerType === 'mouse'일 때만)
+   - 키보드: 메뉴 이름에서 ↓로 열고 패널 첫 링크로 간다
+   - 터치: 드롭다운 없이 이동만 한다 (하위 항목은 각 페이지 안에 다 있다)
    - 덮개 클릭 · Esc · 라우트 이동 · 헤더 밖으로 포커스 · ≤734px → 닫는다
    - 열린 동안 덮는 층으로 알린다(utils/overlay) — 덮개 블러 뒤 셸프 흐름이 멈춘다 */
 
@@ -47,11 +49,9 @@ export function useNavMenu() {
 
   const headerRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const triggers = useRef<Partial<Record<NavMenuKey, HTMLButtonElement | null>>>({});
+  const triggers = useRef<Partial<Record<NavMenuKey, HTMLElement | null>>>({});
   /** 이벤트·타이머가 읽는 지금 열린 메뉴 (state는 렌더 시점 값이라 따로 둔다) */
   const openRef = useRef<NavMenuKey | null>(null);
-  /** 마우스로 머물러 연 메뉴 — 같은 버튼 위에서의 첫 클릭이 방금 연 메뉴를 닫지 않게 */
-  const hoverOpened = useRef<NavMenuKey | null>(null);
   /** 마우스가 실제로 움직여 들어와 있는 메뉴 버튼 (나가면 null) */
   const hovered = useRef<NavMenuKey | null>(null);
   const openTimer = useRef(0);
@@ -77,7 +77,6 @@ export function useNavMenu() {
       if (key !== null && matches(MOBILE_QUERY)) return; // 이 폭에서는 드롭다운 대신 햄버거(Ch7)
       if (openRef.current === key) return;
       openRef.current = key;
-      if (key === null) hoverOpened.current = null;
       const update = () =>
         setMenu(s =>
           key === null ? { ...s, open: null } : { open: key, shown: key, panelKey: s.panelKey + 1 },
@@ -95,10 +94,6 @@ export function useNavMenu() {
       if (focusBack) trigger?.focus({ preventScroll: true });
     };
 
-    const hoverOpen = (key: NavMenuKey) => {
-      set(key);
-      if (openRef.current === key) hoverOpened.current = key;
-    };
 
     return {
       clearTimers,
@@ -119,27 +114,26 @@ export function useNavMenu() {
         clearTimeout(closeTimer.current);
         // 열려 있으면 기다리지 않고 바꾼다
         if (openRef.current !== null) {
-          if (openRef.current !== key) hoverOpen(key);
+          if (openRef.current !== key) set(key);
           return;
         }
-        schedule(openTimer, NAV_MENU_TIMING.openDelayMs, () => hoverOpen(key));
+        schedule(openTimer, NAV_MENU_TIMING.openDelayMs, () => set(key));
       },
 
       // 머무는 시간을 채우기 전에 나가면 열지 않는다
       leaveTrigger: () => {
         clearTimeout(openTimer.current);
         hovered.current = null;
-        hoverOpened.current = null;
       },
 
-      clickTrigger: (key: NavMenuKey, byPointer: boolean) => {
-        // 머물러 열린 직후 같은 버튼을 누른 것 — '열기'로 보고 닫지 않는다
-        if (byPointer && openRef.current === key && hoverOpened.current === key) {
-          hoverOpened.current = null;
-          return;
-        }
-        if (openRef.current === key) close();
-        else set(key);
+      // 메뉴 이름(링크)에서 ↓ — 열고 패널 첫 링크로. 패널 inert가 풀린 뒤에 옮겨야 해서 동기로 연다
+      keyTrigger: (key: NavMenuKey, e: React.KeyboardEvent<HTMLElement>) => {
+        if (e.key !== 'ArrowDown' || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        if (matches(MOBILE_QUERY)) return;
+        e.preventDefault();
+        set(key, true);
+        const panel = panelRef.current;
+        if (panel) tabbables(panel)[0]?.focus();
       },
 
       // 포커스가 헤더 밖 요소로 옮겨 갔을 때만 (relatedTarget이 없으면 빈 곳 클릭·창 전환이라 둔다)
@@ -231,12 +225,11 @@ export function useNavMenu() {
       onKeyDown: actions.keyHeader,
     },
 
-    /** 메뉴 버튼(<button>) 하나 */
+    /** 메뉴 이름(페이지 링크) 하나 — 이동은 링크가 하고, 여기서는 드롭다운 열기만 붙인다 */
     getTriggerProps: (key: NavMenuKey) => ({
-      ref: (el: HTMLButtonElement | null) => {
+      ref: (el: HTMLElement | null) => {
         triggers.current[key] = el;
       },
-      type: 'button' as const,
       'aria-expanded': menu.open === key,
       'aria-controls': panelId,
       onPointerMove: (e: React.PointerEvent<HTMLElement>) => {
@@ -245,8 +238,7 @@ export function useNavMenu() {
       onPointerLeave: (e: React.PointerEvent<HTMLElement>) => {
         if (isMouse(e)) actions.leaveTrigger();
       },
-      // detail 0 = 키보드(Enter·Space)로 누른 클릭
-      onClick: (e: React.MouseEvent<HTMLElement>) => actions.clickTrigger(key, e.detail > 0),
+      onKeyDown: (e: React.KeyboardEvent<HTMLElement>) => actions.keyTrigger(key, e),
     }),
 
     /** 로고 · Velog · Blog · 검색 · 테마 — 올리면(터치는 누르면) 바로 닫고 대기 중인 열기도 취소 */

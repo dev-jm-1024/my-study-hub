@@ -17,6 +17,8 @@ export const MENUS: MenuItem[] = [
   { key: 'webserver', name: 'Web Server',        group: '인프라' },
   { key: 'docker',    name: 'Docker',            group: '인프라' },
   { key: 'querydsl',  name: 'QueryDSL',          group: '데이터베이스' },
+  { key: 'claude-academy', name: 'Claude Academy', group: 'AI' },
   { key: 'JUnit',     name: 'JUnit',             group: '테스팅' },
-  { key: 'exception', name: '예외처리 핸드북',  group: '테스팅' },
+  // 예외처리 핸드북 — 준비 중이라 숨김 (2026-12-21). 문서가 생기면 이 줄과 pdfs.ts의 exception 항목을 함께 되살린다
+  // { key: 'exception', name: '예외처리 핸드북',  group: '테스팅' },
 ];

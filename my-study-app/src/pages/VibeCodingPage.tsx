@@ -14,12 +14,13 @@ const KIND_COUNT = Object.fromEntries(
   VIBE_KINDS.map(kind => [kind, VIBE_PROJECTS.filter(p => vibeKind(p) === kind).length]),
 ) as Record<VibeKind, number>;
 
-/** 종류가 둘 다 있을 때만 필터를 그린다 — 하나뿐이면 걸러 낼 것이 없다 */
-const SHOW_FILTER = VIBE_KINDS.every(kind => KIND_COUNT[kind] > 0);
+/** 프로젝트가 있는 종류만 탭으로 — 그런 종류가 둘 이상일 때만 필터를 그린다(하나뿐이면 걸러 낼 것이 없다) */
+const KINDS_SHOWN = VIBE_KINDS.filter(kind => KIND_COUNT[kind] > 0);
+const SHOW_FILTER = KINDS_SHOWN.length >= 2;
 
 const TABS = [
   { key: ALL, label: '전체', count: VIBE_PROJECTS.length },
-  ...VIBE_KINDS.map(kind => ({ key: kind, label: VIBE_KIND_LABEL[kind], count: KIND_COUNT[kind] })),
+  ...KINDS_SHOWN.map(kind => ({ key: kind, label: VIBE_KIND_LABEL[kind], count: KIND_COUNT[kind] })),
 ];
 
 const TITLE = '바이브 코딩';
@@ -29,7 +30,7 @@ export function VibeCodingPage() {
   useScrollTopOnMount();
   useScrollTopOnPush();   // 상단 메뉴 링크로 ?kind=가 바뀌면 새 목록의 맨 위부터 — 세그먼트(replace)·뒤로 가기는 그대로
 
-  // URL이 정본(?kind=macos|web) — 모르는 값은 전체. 메뉴 링크로 같은 페이지에서 바뀌어도 바로 반영된다
+  // URL이 정본(?kind=macos|web|terminal) — 모르는 값은 전체. 메뉴 링크로 같은 페이지에서 바뀌어도 바로 반영된다
   const [params, setParams] = useSearchParams();
   const kindParam = params.get('kind');
   const kind = SHOW_FILTER && isVibeKind(kindParam) ? kindParam : null;
@@ -88,7 +89,7 @@ export function VibeCodingPage() {
               </p>
             )}
 
-            {(p.link || p.github) && (
+            {(p.link || p.github || p.npm) && (
               <div className="vibe-links">
                 {p.link && (
                   <a className="vibe-link" href={p.link} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} 라이브 ${NEW_TAB_LABEL}`}>
@@ -99,6 +100,12 @@ export function VibeCodingPage() {
                 {p.github && (
                   <a className="vibe-link" href={p.github} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} GitHub ${NEW_TAB_LABEL}`}>
                     GitHub
+                    <ArrowUpRight size={14} strokeWidth={2.4} aria-hidden="true" />
+                  </a>
+                )}
+                {p.npm && (
+                  <a className="vibe-link" href={p.npm} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} npm ${NEW_TAB_LABEL}`}>
+                    npm
                     <ArrowUpRight size={14} strokeWidth={2.4} aria-hidden="true" />
                   </a>
                 )}

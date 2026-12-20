@@ -6,7 +6,7 @@ import { STACK } from './stacks';
 export const BADGE: Record<string, string> = {
   api: 'Ap', spring: 'Sp', java: 'Jv', kotlin: 'Kt', linux: 'Lx', jsp: 'Jp',
   mysql: 'My', mongodb: 'Mo', oop: 'OO', 'system-design': 'Sd', 'software-architecture': 'Sa', kafka: 'Kf', network: 'Nw',
-  webserver: 'Ws', docker: 'Dk', querydsl: 'Qd', JUnit: 'Ju', exception: 'Ex',
+  webserver: 'Ws', docker: 'Dk', querydsl: 'Qd', 'claude-academy': 'Cl', JUnit: 'Ju', exception: 'Ex',
 };
 
 /* 주제별 한 줄 설명 */
@@ -27,6 +27,7 @@ export const DESC: Record<string, string> = {
   webserver: 'Nginx vs Apache',
   docker: '가상화 · 컨테이너',
   querydsl: 'Q타입 · 동적 쿼리',
+  'claude-academy': 'Claude Code · 컨텍스트 · 서브 에이전트 · 스킬',
   JUnit: '단위 테스트 기초',
   exception: '예외 설계 · 핸드북',
 };
@@ -44,11 +45,12 @@ export const ALIASES: Record<string, string[]> = {
   network: ['네트워크'],
   webserver: ['웹서버', '웹 서버'],
   docker: ['도커', '컨테이너'],
+  'claude-academy': ['클로드', '클로드 아카데미', '클로드 코드', 'Claude Code', 'AI'],
   exception: ['예외', '예외처리'],
 };
 
 /* 홈/사이드바 그룹 노출 순서 */
-export const GROUP_ORDER = ['프로그래밍', '프레임워크', '데이터베이스', '인프라', '아키텍처', '테스팅'];
+export const GROUP_ORDER = ['프로그래밍', '프레임워크', '데이터베이스', '인프라', '아키텍처', 'AI', '테스팅'];
 
 /* 배지 라벨 (매핑 없으면 이름 앞 2글자) */
 export const badgeLabel = (key: string, name: string) => BADGE[key] ?? name.slice(0, 2);

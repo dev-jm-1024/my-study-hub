@@ -25,6 +25,11 @@
           "type": "string",
           "description": "프로젝트 설명"
         },
+        "kind": {
+          "type": "string",
+          "description": "종류를 직접 정할 때만 — 없으면 techStack으로 macOS 앱/웹을 가른다 (utils/vibe.ts)",
+          "enum": ["macos", "web", "terminal"]
+        },
         "techStack": {
           "type": "array",
           "description": "기술 스택 (여러 개 가능)",
@@ -44,6 +49,11 @@
         "link": {
           "type": "string",
           "description": "기타 링크 (라이브/데모 등)",
+          "format": "uri"
+        },
+        "npm": {
+          "type": "string",
+          "description": "npm 패키지 링크",
           "format": "uri"
         }
       }

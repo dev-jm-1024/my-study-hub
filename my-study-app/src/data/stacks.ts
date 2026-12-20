@@ -9,6 +9,7 @@ import {
   siLinux,
   siNginx,
   siDocker,
+  siClaude,
 } from 'simple-icons';
 
 export interface StackVisual {
@@ -28,6 +29,7 @@ export const STACK: Record<string, StackVisual> = {
   linux:     { color: '#C99700', icon: siLinux },       // 원색 노랑 → 진한 골드
   webserver: { color: '#009639', icon: siNginx },
   docker:    { color: '#2496ED', icon: siDocker },
+  'claude-academy': { color: '#D97757', icon: siClaude },
   // 로고 없음 → 브랜드/상징 색상 + 모노그램
   java:      { color: '#E76F00' },
   jsp:       { color: '#C74634' },
