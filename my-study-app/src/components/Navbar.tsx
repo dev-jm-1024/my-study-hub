@@ -77,12 +77,12 @@ export function Navbar() {
               <span className="nav-logo-text">JM Hub</span>
             </Link>
 
-            {/* 데스크탑 메뉴 — 메뉴 버튼은 드롭다운을 열고, Velog·Blog는 새 창 */}
+            {/* 데스크탑 메뉴 — 메뉴 이름은 누르면 그 페이지로, 마우스를 올리면(키보드는 ↓) 드롭다운. Velog·Blog는 새 창 */}
             <nav className="nav-menus" aria-label="주요 메뉴">
               {NAV_ITEMS.map(item => (
-                <button key={item.key} className="nav-menu-btn" {...nav.getTriggerProps(item.key)}>
+                <Link key={item.key} to={item.to} className="nav-menu-btn" {...nav.getTriggerProps(item.key)}>
                   <span className="nav-menu-label" data-label={item.label}>{item.label}</span>
-                </button>
+                </Link>
               ))}
               {NAV_LINKS.map(link => (
                 <a
