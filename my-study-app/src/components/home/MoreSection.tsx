@@ -1,17 +1,24 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ChevronRight, GitBranch } from 'lucide-react';
+import { AppWindow, ArrowUpRight, ChevronRight, GitBranch, Globe, SquareTerminal, type LucideIcon } from 'lucide-react';
 import { HOME_MORE_PREVIEW_COUNT, LINKS } from '../../constants';
 import { BOOKS } from '../../data/books';
 import { REPO_DATA } from '../../data/repos';
+import { VIBE_PROJECTS } from '../../data/vibe';
+import { VIBE_KIND_LABEL, vibeKind, type VibeKind } from '../../utils/vibe';
 import { recentBooks } from '../../utils/home';
 import { NewTabHint } from '../NewTabHint';
 
-/** 홈 맨 아래 '함께 보면 좋은 것들.' — 책 타일 + GitHub 타일. 행은 보여 주기만 하고, 이동은 타일 맨 아래 링크 하나가 맡는다 */
+/** Vibe 행 아이콘 — 종류 라벨과 같은 구분 */
+const KIND_ICON: Record<VibeKind, LucideIcon> = { macos: AppWindow, web: Globe, terminal: SquareTerminal };
+
+/** 홈 맨 아래 '함께 보면 좋은 것들.' — 책 타일 + GitHub 타일 + Vibe 타일. 행은 보여 주기만 하고, 이동은 타일 맨 아래 링크 하나가 맡는다 */
 export function MoreSection() {
   const books = recentBooks();
   const repos = REPO_DATA.slice(0, HOME_MORE_PREVIEW_COUNT);
+  // vibe.projects.json은 최근 프로젝트가 앞에 온다
+  const vibes = VIBE_PROJECTS.slice(0, HOME_MORE_PREVIEW_COUNT);
 
-  if (books.length === 0 && repos.length === 0) return null;
+  if (books.length === 0 && repos.length === 0 && vibes.length === 0) return null;
 
   return (
     <section id="more" className="home-block" aria-labelledby="more-h">
@@ -73,6 +80,37 @@ export function MoreSection() {
               <ArrowUpRight size={14} strokeWidth={2.4} aria-hidden="true" />
               <NewTabHint />
             </a>
+          </article>
+        )}
+
+        {vibes.length > 0 && (
+          <article className="more-tile">
+            <div>
+              <p className="more-eyebrow">Vibe</p>
+              <h3 className="more-name">바이브 코딩 {VIBE_PROJECTS.length}개.</h3>
+              <p className="more-desc">AI와 함께 만든 프로젝트입니다.</p>
+            </div>
+            <ul className="more-list">
+              {vibes.map(p => {
+                const kind = vibeKind(p);
+                const Icon = KIND_ICON[kind];
+                return (
+                  <li key={p.name} className="more-row">
+                    <span className="more-icon" aria-hidden="true">
+                      <Icon size={16} />
+                    </span>
+                    <span className="more-row-text">
+                      <span className="more-row-title">{p.name}</span>
+                      <span className="more-row-sub">{VIBE_KIND_LABEL[kind]}</span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+            <Link className="more-link" to="/vibe">
+              모든 프로젝트 보기
+              <ChevronRight size={14} strokeWidth={2.4} aria-hidden="true" />
+            </Link>
           </article>
         )}
       </div>
